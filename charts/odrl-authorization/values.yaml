@@ -66,6 +66,13 @@ apisix:
     - name: open-policy-agent
       image: openpolicyagent/opa:1.11.0
       imagePullPolicy: IfNotPresent
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          cpu: 250m
+          memory: 128Mi
       ports:
         - name: opa-http
           containerPort: 8181
@@ -75,7 +82,7 @@ apisix:
         - "--ignore=.*" # exclude hidden dirs created by Kubernetes
         - "--server"
         - "-l"
-        - "debug"
+        - "info"
         - "-c"
         - "/config/opa.yaml"
         - "--addr"
