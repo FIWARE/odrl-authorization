@@ -2,6 +2,24 @@ apiVersion: v1
 entries:
   odrl-authorization:
   - apiVersion: v2
+    created: "2026-12-21T13:31:51.498463262Z"
+    dependencies:
+    - condition: odrl-pap.enabled
+      name: odrl-pap
+      repository: https://fiware.github.io/helm-charts
+      version: 2.11.9
+    - condition: apisix.enabled
+      name: apisix
+      repository: https://apache.github.io/apisix-helm-chart
+      version: 3.1.0
+    description: Umbrella chart to deploy FIWARE ODRL Authorization
+    digest: a6fedb2081781e941ecfc53d21bf7b372feeca7fbaa439246b1e2f5656089e04
+    name: odrl-authorization
+    type: application
+    urls:
+    - https://github.com/FIWARE/odrl-authorization/releases/download/odrl-authorization-3.0.2/odrl-authorization-3.0.2.tgz
+    version: 3.0.2
+  - apiVersion: v2
     created: "2026-12-03T09:05:12.909259736Z"
     dependencies:
     - condition: odrl-pap.enabled
@@ -505,4 +523,4 @@ entries:
     urls:
     - https://github.com/FIWARE/odrl-authorization/releases/download/odrl-authorization-1.0.1/odrl-authorization-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-03T09:05:12.909419102Z"
+generated: "2026-12-21T13:31:51.4985544Z"
